@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 
+const BLUE = "#0770E3";
+
 const fadeUp = {
   initial: { opacity: 0, y: 20 },
   animate: { opacity: 1, y: 0 },
@@ -10,67 +12,65 @@ const fadeUp = {
 
 export default function HeroContent() {
   return (
-    <div className="max-w-3xl">
-      <motion.h1
-        className="text-5xl md:text-6xl lg:text-7xl font-normal text-grey-900 leading-[1.05] mb-8"
-        variants={fadeUp}
-        initial="initial"
-        animate="animate"
-        transition={{ duration: 0.6, ease: "easeOut", delay: 0 }}
-      >
-        <span className="block min-h-[2.4em] sm:min-h-[1.2em]">
-          Less asking,{" "}
-          <span className="text-primary">more doing</span>
-        </span>
-      </motion.h1>
-      <motion.p
-        className="text-lg md:text-xl text-grey-600 leading-relaxed max-w-2xl mb-12"
-        variants={fadeUp}
-        initial="initial"
-        animate="animate"
-        transition={{ duration: 0.6, ease: "easeOut", delay: 0.15 }}
-      >
-        Cimba is the agentic command center for finance and business ops that proactively delivers consistent, auditable, trusted outcomes.
-      </motion.p>
+    <div className="flex flex-col justify-center max-w-[440px]">
+      {/* Badge */}
       <motion.div
-        className="flex flex-col sm:flex-row gap-4 mb-8"
         variants={fadeUp}
         initial="initial"
         animate="animate"
-        transition={{ duration: 0.6, ease: "easeOut", delay: 0.25 }}
+        transition={{ duration: 0.5, ease: "easeOut", delay: 0 }}
+        className="inline-flex items-center gap-1.5 bg-[#EDF6FF] text-primary px-3 py-1 rounded-full text-[12px] font-semibold w-fit mb-6 tracking-[0.01em]"
+      >
+        <span
+          className="w-1.5 h-1.5 rounded-full bg-primary"
+        />
+        Agentic Command Center
+      </motion.div>
+
+      {/* Headline */}
+      <motion.h1
+        variants={fadeUp}
+        initial="initial"
+        animate="animate"
+        transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
+        className="text-[48px] sm:text-[52px] lg:text-[56px] font-black leading-[1.08] text-[#0A1628] -tracking-[0.03em] mb-5"
+      >
+        Less asking,<br />
+        more doing
+      </motion.h1>
+
+      {/* Description */}
+      <motion.p
+        variants={fadeUp}
+        initial="initial"
+        animate="animate"
+        transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
+        className="text-base sm:text-[17px] text-[#4B5563] leading-[1.65] mb-8 max-w-[400px]"
+      >
+        Cimba is the agentic command center for finance and business ops that
+        proactively delivers consistent, auditable, trusted outcomes.
+      </motion.p>
+
+      {/* CTA Buttons */}
+      <motion.div
+        variants={fadeUp}
+        initial="initial"
+        animate="animate"
+        transition={{ duration: 0.6, ease: "easeOut", delay: 0.3 }}
+        className="flex flex-wrap gap-3"
       >
         <Link
           href="/demo"
-          className="btn-primary px-10 py-0 text-[16px] font-semibold rounded-full transition-all shadow-md inline-flex items-center gap-2"
+          className="hero-cta-primary inline-flex items-center justify-center bg-primary text-white px-6 py-3 rounded-[10px] text-[14px] font-semibold no-underline transition-all duration-150"
         >
           See a Demo
         </Link>
         <Link
           href="/product#how-it-works"
-          className="h-[42px] px-10 text-[16px] font-semibold rounded-full inline-flex items-center justify-center gap-2 border-2 border-[#0770E3] text-[#0770E3] bg-transparent hover:bg-[#0770E3]/5 transition-all"
+          className="hero-cta-secondary inline-flex items-center justify-center bg-white text-[#374151] px-6 py-3 rounded-[10px] text-[14px] font-semibold no-underline border-[1.5px] border-[#D1D5DB] transition-all duration-150"
         >
           How It Works
         </Link>
-      </motion.div>
-      <motion.div
-        className="flex flex-col sm:flex-row sm:items-center gap-8 sm:gap-12 max-w-3xl"
-        variants={fadeUp}
-        initial="initial"
-        animate="animate"
-        transition={{ duration: 0.6, ease: "easeOut", delay: 0.35 }}
-      >
-        {[
-          "Trusted answers grounded in your data",
-          "Repeatable decision workflows",
-          "Governed agents that scale across teams",
-        ].map((item, index) => (
-          <div key={item} className="flex items-center gap-2">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" className="flex-shrink-0">
-              <path d="M3 8L6.5 11.5L13 4.5" stroke="#0770E3" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-            <span className="text-base text-gray-500">{item}</span>
-          </div>
-        ))}
       </motion.div>
     </div>
   );

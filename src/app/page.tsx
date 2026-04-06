@@ -14,7 +14,7 @@ import {
 import CTASection from "@/components/CTASection";
 import RotatingSpotlight from "@/components/RotatingSpotlight";
 import UseCasesCarousel from "@/components/UseCasesCarousel";
-import OutcomeCards from "@/components/OutcomeCards";
+import AgentActivityFeed from "@/components/AgentActivityFeed";
 import CursorGradientSection from "@/components/CursorGradientSection";
 import WhoUsesRiseSection from "@/components/WhoUsesRiseSection";
 import LakeOfDataBackground from "@/components/LakeOfDataBackground";
@@ -62,10 +62,16 @@ export default function Home() {
         {/* Bottom fade-out for background image */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-grey-50 z-10" />
 
-        <div className="relative z-10 max-w-[1280px] mx-auto px-6 lg:px-8 pt-32 pb-10 lg:pt-44 lg:pb-14">
-          <HeroContent />
+        <div className="relative z-10 max-w-[1280px] mx-auto px-6 lg:px-8 pt-28 pb-12 lg:pt-44 lg:pb-20">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-20">
+            <div className="w-full lg:w-auto flex justify-center lg:justify-start">
+              <HeroContent />
+            </div>
+            <div className="w-full lg:flex-1 flex items-center justify-center">
+              <AgentActivityFeed />
+            </div>
+          </div>
         </div>
-        <OutcomeCards />
       </section>
 
       {/* ── Video ── */}

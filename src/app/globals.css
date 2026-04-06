@@ -65,6 +65,54 @@ nextjs-portal {
   display: none !important;
 }
 
+/* Agent Activity Feed: spinner */
+@keyframes agent-spin {
+  to { transform: rotate(360deg); }
+}
+
+.agent-spinner {
+  animation: agent-spin 0.8s linear infinite;
+}
+
+/* Agent Activity Feed: green pulse dot */
+@keyframes agent-pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0.4); }
+  50%       { box-shadow: 0 0 0 5px rgba(16,185,129,0); }
+}
+
+.agent-pulse-dot {
+  animation: agent-pulse-dot 1.5s ease infinite;
+}
+
+/* Hero CTA hover states */
+.hero-cta-primary {
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero-cta-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(7,112,227,0.3);
+}
+
+.hero-cta-primary:active {
+  transform: translateY(0);
+}
+
+.hero-cta-secondary {
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero-cta-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  border-color: #B5BAC1;
+  background: #F9FAFB;
+}
+
+.hero-cta-secondary:active {
+  transform: translateY(0);
+}
+
 /* Video float */
 @keyframes videoFloat {
   0%, 100% { transform: translateY(0); }
